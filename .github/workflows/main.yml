@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mur des idées</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; background: #f6f7fb; color: #222; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+input { padding: .6rem; border: 1px solid #ccc; border-radius: 8px; font-size: 1rem; }
+#texte { flex: 1 1 300px; }
+button { padding: .6rem 1rem; border: 0; border-radius: 8px; background: #3b5bdb; color: #fff; font-size: 1rem; cursor: pointer; }
+.idee { background: #fff; border-radius: 10px; padding: .8rem 1rem; margin: .5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; box-shadow: 0 1px 3px #0002; }
+.auteur { color: #888; font-size: .85rem; margin-top: .2rem; }
+.vote { background: #edf2ff; color: #3b5bdb; white-space: nowrap; }
+#statut { color: #888; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>💡 Mur des idées</h1>
+<p>Proposez une idée et votez pour les meilleures. Tout s'affiche en direct chez tout le monde.</p>
+
+<form id="form">
+<input id="texte" placeholder="Votre idée…" minlength="3" maxlength="200" required>
+<input id="auteur" placeholder="Prénom (facultatif)" maxlength="40">
+<button>Publier</button>
+</form>
+
+<p id="statut">Connexion…</p>
+<div id="liste"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+// ⬇️ À remplacer par les valeurs de VOTRE projet Supabase
+const SUPABASE_URL = 'https://mutydwhgmzuahbcjrsfh.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_UGRCRpBOI5dTMmNbse86kg_27Goh9G-' // clé PUBLISHABLE uniquement, jamais la clé secrète
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
+const liste = document.getElementById('liste')
+const statut = document.getElementById('statut')
+
+// Lir
+
